@@ -2,26 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 30 33% 97%;
+    --foreground: 340 30% 15%;
+    --primary: 340 100% 25%;
+    --primary-foreground: 30 33% 97%;
+    --muted: 30 20% 92%;
+    --muted-foreground: 340 10% 45%;
+    --accent: 340 60% 90%;
+    --accent-foreground: 340 100% 25%;
+    --card: 0 0% 100%;
+    --card-foreground: 340 30% 15%;
+    --border: 340 20% 88%;
+    --radius: 0.75rem;
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
+}
+
+/* Leaflet z-index fix */
+.leaflet-container {
+  z-index: 0 !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
 }
